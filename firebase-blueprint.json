@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, localization, and role metadata (non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "language": { "type": "string", "enum": ["en", "ms"] },
+        "monthStartDay": { "type": "integer" },
+        "pinLockEnabled": { "type": "boolean" },
+        "rolloverBudget": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["user", "viewer", "admin", "super_admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "language", "monthStartDay", "pinLockEnabled", "rolloverBudget", "onboardingCompleted", "role", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing user email and PDPA consent timestamp.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "pdpaConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "pdpaConsent", "createdAt", "updatedAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Malaysian bank account, e-wallet, savings fund, cash wallet, or credit card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subtitle": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "type": { "type": "string", "enum": ["bank", "savings", "ewallet", "cash", "credit"] },
+        "balanceSen": { "type": "integer" },
+        "creditLimitSen": { "type": "integer" },
+        "includeInNetWorth": { "type": "boolean" },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "colorVariant": { "type": "string", "enum": ["primary", "secondary", "tertiary", "warning", "error", "neutral"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "provider", "subtitle", "type", "balanceSen", "creditLimitSen", "includeInNetWorth", "icon", "colorVariant", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction stored in integer sen (MYR * 100) with optional LHDN tax relief & SST tags.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"] },
+        "amountSen": { "type": "integer" },
+        "payee": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "accountName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toAccountId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "toAccountName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "sstSen": { "type": "integer" },
+        "lhdnCategory": { "type": "string", "enum": ["none", "lifestyle", "epf_insurance", "medical", "zakat"] },
+        "receiptExtracted": { "type": "boolean" },
+        "isTrashed": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "type", "amountSen", "payee", "category", "accountId", "accountName", "toAccountId", "toAccountName", "date", "notes", "sstSen", "lhdnCategory", "receiptExtracted", "isTrashed", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly spending cap overall or per category in integer sen.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "limitSen": { "type": "integer" },
+        "rollover": { "type": "boolean" },
+        "isOverall": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "limitSen", "rollover", "isOverall", "isDemo", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Islamic-finance friendly savings goal with 0% interest default projection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetSen": { "type": "integer" },
+        "savedSen": { "type": "integer" },
+        "monthlyContributionSen": { "type": "integer" },
+        "targetDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "linkedAccountName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "colorVariant": { "type": "string", "enum": ["primary", "secondary", "tertiary"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "targetSen", "savedSen", "monthlyContributionSen", "targetDate", "linkedAccountName", "icon", "colorVariant", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ViewerShare": {
+      "title": "ViewerShare",
+      "description": "Read-only viewer sharing invitation keyed by sanitized email.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "viewerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "includeReceipts": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "viewerEmail", "viewerName", "includeReceipts", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security & administrative audit event log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "target", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Platform-wide configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "geminiQuotaPerDay": { "type": "integer" },
+        "lhdnReliefYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "maintenanceBanner": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["geminiQuotaPerDay", "lhdnReliefYear", "maintenanceBanner", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile preferences and role status."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document for user email and PDPA consent."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User bank accounts, e-wallets, cash, and credit cards."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User income, expense, and transfer transactions."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Monthly budget caps for the user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Savings goals and projections for the user."
+    },
+    "/users/{userId}/shares/{shareId}": {
+      "schema": { "$ref": "#/entities/ViewerShare" },
+      "description": "Read-only viewer sharing records for the user."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin audit trail logs."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Global system settings."
+    }
+  }
+}

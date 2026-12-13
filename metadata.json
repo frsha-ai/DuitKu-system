@@ -1,0 +1,6 @@
+{
+  "name": "Duitku — Personal Money Tracker",
+  "description": "Malaysian personal money tracker with multi-wallet accounts, LHDN tax relief tracking, Gemini AI receipt scanning, budgets, savings goals, and PDPA 2010 controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

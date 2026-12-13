@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duitku — Sign In &amp; Sign Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="59b32ad8b1c8cc9f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6CF8BB',
+        'light-on-secondary-container': '#00714D',
+        'light-tertiary': '#00577D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0070A0',
+        'light-on-tertiary-container': '#D8EDFF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#4EDEA3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#00A572',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#0070A0',
+        'dark-on-tertiary-container': '#D8EDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006A63',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-mesh-auth {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(15, 118, 110, 0.18) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.14) 0px, transparent 45%),
+        radial-gradient(at 50% 85%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased glass-mesh-auth">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-xl">
+    <!-- Top Public Bar -->
+    <header class="max-w-6xl w-full mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface block" data-design-text-token="title-lg">Duitku</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="body-sm">Personal Money Tracker • Malaysia</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Demo Environment</span>
+        </span>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark and light mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Auth Card -->
+    <main class="max-w-5xl w-full mx-auto my-auto grid grid-cols-12 gap-gutter-xl items-center py-gutter-xl">
+      <!-- Left: Value Proposition -->
+      <section class="col-span-6 flex flex-col gap-gutter-lg">
+        <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/75 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant/50 text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">PDPA 2010 Compliant • Hosted in asia-southeast1</span>
+        </span>
+        <h1 class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+          Track every Ringgit in under 10 seconds.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Organise Maybank, CIMB, Touch &#39;n Go eWallet, ShopeePay, and ASB in one calm place. Scan receipts with Gemini AI and tag LHDN tax reliefs effortlessly.
+        </p>
+
+        <!-- Quick Demo Role Switcher (PRD §10.1) -->
+        <div class="rounded-xl bg-light-surface-container-lowest/75 dark:bg-dark-surface-container/75 backdrop-blur-xl border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Quick Test Accounts (Demo Mode)</h2>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" onclick="fillDemo(&#39;aina@duitku.test&#39;)" class="rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container-high/80 hover:bg-light-primary-container hover:text-light-on-primary-container px-gutter-sm py-gutter-xs text-left transition-colors duration-state-change">
+              <span class="font-label text-label-md block" data-design-text-token="label-md">Aina Rahman (User)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="mono-sm">aina@duitku.test</span>
+            </button>
+            <button type="button" onclick="fillDemo(&#39;raj@duitku.test&#39;)" class="rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container-high/80 hover:bg-light-primary-container hover:text-light-on-primary-container px-gutter-sm py-gutter-xs text-left transition-colors duration-state-change">
+              <span class="font-label text-label-md block" data-design-text-token="label-md">Raj Kumar (User)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="mono-sm">raj@duitku.test</span>
+            </button>
+            <button type="button" onclick="fillDemo(&#39;meiling@duitku.test&#39;)" class="rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container-high/80 hover:bg-light-primary-container hover:text-light-on-primary-container px-gutter-sm py-gutter-xs text-left transition-colors duration-state-change">
+              <span class="font-label text-label-md block" data-design-text-token="label-md">Mei Ling (Viewer)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="mono-sm">meiling@duitku.test</span>
+            </button>
+            <button type="button" onclick="fillDemo(&#39;admin@duitku.test&#39;)" class="rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container-high/80 hover:bg-light-primary-container hover:text-light-on-primary-container px-gutter-sm py-gutter-xs text-left transition-colors duration-state-change">
+              <span class="font-label text-label-md block" data-design-text-token="label-md">Nurul (Admin)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="mono-sm">admin@duitku.test</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Glass Auth Card -->
+      <section class="col-span-6">
+        <div class="rounded-xl bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80 backdrop-blur-2xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container-high/80 p-gutter-xs">
+            <button type="button" class="py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+            <button type="button" class="py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg">Create Account</span>
+            </button>
+          </div>
+
+          <!-- Google Sign-In -->
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">passkey</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex-1 h-px bg-light-outline-variant/50"></div>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">or sign in with email</span>
+            <div class="flex-1 h-px bg-light-outline-variant/50"></div>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Email address</span>
+              <input id="auth-email" type="email" value="aina@duitku.test" class="w-full rounded-md bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Password</span>
+                <a href="#reset" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                  <span data-design-text-token="label-sm">Forgot password?</span>
+                </a>
+              </div>
+              <input type="password" value="Test@12345" class="w-full rounded-md bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-high/80 border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+
+            <!-- PDPA Consent -->
+            <label class="flex items-start gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="mt-1 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                I agree to the Terms of Service and PDPA 2010 Privacy Policy (data stored in Singapore, asia-southeast1).
+              </span>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Duitku</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="max-w-6xl w-full mx-auto flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 Duitku Malaysia • PDPA 2010 Ready</span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="#privacy" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Privacy Policy (EN / BM)</a>
+        <a href="#terms" class="font-body text-body-sm hover:underline" data-design-text-token="body-sm">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function fillDemo(email) {
+      document.getElementById('auth-email').value = email;
+    }
+  </script>
+
+
+</body></html>
